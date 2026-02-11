@@ -1,0 +1,8 @@
+{
+  "name": "Copy of AI with Surya - Enterprise AI Training",
+  "description": "Premium enterprise AI training platform with dark luxury aesthetics and high-performance curricula.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
