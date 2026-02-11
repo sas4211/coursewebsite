@@ -13,7 +13,8 @@ import Dashboard from './pages/Dashboard';
 // Helper component to conditionally render Navbar/Footer
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
-  const hideNavAndFooter = ['/login', '/register'].includes(location.pathname);
+  // Dashboard has its own internal navigation and is a full-screen app experience
+  const hideNavAndFooter = ['/login', '/register', '/dashboard'].includes(location.pathname);
 
   return (
     <div className="flex flex-col min-h-screen">

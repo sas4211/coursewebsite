@@ -1,14 +1,30 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Placeholder from '../components/Placeholder';
 
 const Register: React.FC = () => {
   const navigate = useNavigate();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Dummy Registration: Just use the login page with admin@surya.ai / password');
+    
+    if (password !== confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    // Simulate account creation
+    const userData = { name, email };
+    localStorage.setItem('user', JSON.stringify(userData));
+    
+    // Redirect to dashboard immediately after "registration"
+    navigate('/dashboard');
+    // Force a small delay or reload if necessary for state sync, though navigate should suffice
   };
 
   return (
@@ -37,6 +53,8 @@ const Register: React.FC = () => {
               <label className="block text-white/80 text-sm font-medium mb-1">Full Name</label>
               <input 
                 type="text" 
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 placeholder="John Doe"
                 className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-all"
                 required
@@ -46,6 +64,8 @@ const Register: React.FC = () => {
               <label className="block text-white/80 text-sm font-medium mb-1">Email</label>
               <input 
                 type="email" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="john@example.com"
                 className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-all"
                 required
@@ -55,6 +75,8 @@ const Register: React.FC = () => {
               <label className="block text-white/80 text-sm font-medium mb-1">Password</label>
               <input 
                 type="password" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-all"
                 required
@@ -64,6 +86,8 @@ const Register: React.FC = () => {
               <label className="block text-white/80 text-sm font-medium mb-1">Confirm Password</label>
               <input 
                 type="password" 
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
                 className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-all"
                 required

@@ -30,6 +30,7 @@ const Dashboard: React.FC = () => {
     if (savedData) {
       setCourses(JSON.parse(savedData));
     } else {
+      // Initialize with some dummy progress for the premium "active student" feel
       const initialized = COURSES.map(c => ({
         ...c,
         progress: Math.floor(Math.random() * 60) + 10,
@@ -268,6 +269,38 @@ const Dashboard: React.FC = () => {
                     </motion.div>
                   ))}
                 </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
+
+          {activeView === 'courses' && (
+             <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-8"
+            >
+              <h2 className="text-3xl font-bold tracking-tight">All Courses</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {courses.map((course, idx) => (
+                   <motion.div
+                    key={course.id}
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.4, delay: idx * 0.05 }}
+                    className={`group relative flex flex-col bg-[#0a0a12] border border-white/5 p-6 rounded-2xl hover:border-[#D4AF37]/30 transition-all shadow-xl`}
+                  >
+                    <span className="text-[#D4AF37] text-[9px] font-black tracking-widest uppercase mb-2 block">{course.tag}</span>
+                    <h3 className="text-lg font-bold text-white mb-2 line-clamp-1">{course.title}</h3>
+                    <p className="text-white/40 text-xs mb-8 line-clamp-2 leading-relaxed">{course.description}</p>
+                    
+                    <button 
+                      onClick={() => handleOpenVideo(course.videoUrl)}
+                      className="w-full py-2.5 rounded-lg text-xs font-bold transition-all bg-white text-[#050508] hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]"
+                    >
+                      View Details
+                    </button>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
           )}
